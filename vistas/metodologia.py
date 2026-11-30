@@ -4,23 +4,51 @@ from equifit import ui
 
 st.markdown("# Metodología y equipo")
 
-st.markdown("### Pregunta de investigación")
+st.markdown("### Preguntas de investigación")
 st.markdown(
-    "> ¿Reduce la brecha de error entre mujeres y hombres entrenar el modelo predictivo de ajuste del "
-    "cinturón con variables antropométricas femeninas (proporción de hombro y torso, y pecho o busto), "
-    "frente a entrenarlo únicamente con el dataset basado en el estándar masculino?"
-)
-st.caption(
-    "Pregunta aplicada/experimental. La descriptiva (frecuencia de molestias por grupo) y la correlacional "
-    "(distancia al estándar vs. incomodidad) sirven como sustento y se exploran en «Datos y preguntas»."
+    """
+| Tipo | Pregunta | Estado |
+|---|---|---|
+| Descriptiva | ¿Con qué frecuencia reportan molestias con el cinturón mujeres y hombres, y en qué zona del cuerpo? | Respondida en «Resultados» |
+| Correlacional | ¿Se relaciona la posición de la banda (y la distancia al «estándar masculino») con la comodidad? | Posición de la banda: respondida. Distancia antropométrica: siguiente fase |
+| Experimental | ¿Reduce la brecha de error entre grupos entrenar el modelo con proporciones del cuerpo femenino (Modelo B) frente al estándar (Modelo A)? | Siguiente fase: requiere medidas del cuerpo |
+"""
 )
 
-st.markdown("### Diseño del experimento")
+st.markdown("### Fase 1: encuesta (realizada)")
+st.markdown(
+    """
+**Diseño:** encuesta en línea en Google Forms, con autorreporte. Cada participante evaluó el cinturón de
+seguridad del vehículo que usa con más frecuencia.
+**Población:** estudiantes, docentes y personal de la Universidad Politécnica de Yucatán.
+**Muestra:** no probabilística por conveniencia; 30 participantes (15 mujeres y 15 hombres), del 20 al 26 de
+noviembre de 2026.
+
+| Bloque | Qué registra |
+|---|---|
+| Datos generales | Género, rango de edad, relación con la UPY |
+| Experiencia habitual | Licencia, frecuencia de viaje, asiento habitual, frecuencia de uso del cinturón, cambios en el uso por incomodidad, si el cinturón es regulable |
+| Ajuste del cinturón | Comodidad y ajuste (escala 1 a 5), por dónde pasa la banda diagonal, dónde se siente molestia, comentario libre |
+
+**Variable objetivo:** el cinturón «ajusta» si el promedio de comodidad y ajuste es 4 o más, la banda no pasa
+sobre el cuello y no hay molestia en el cuello ni en el pecho o busto.
+
+**Análisis:** proporciones por grupo con la prueba exacta de Fisher, escalas 1 a 5 con Mann-Whitney y comodidad
+según la posición de la banda con Kruskal-Wallis (α = 0.05), en Python (pandas y SciPy).
+"""
+)
+
+st.markdown("### Fase 2: auditoría A vs B (siguiente)")
+st.markdown(
+    "Para entrenar los modelos hacen falta medidas del cuerpo que la encuesta de la fase 1 no incluyó. La encuesta "
+    "de la fase 2 agrega estatura, peso, posición del hombro respecto al anclaje, talla de playera o blusa y largo de "
+    "camisas, sin necesidad de cinta métrica. Sus respuestas se cargan directamente en la herramienta de auditoría."
+)
 c1, c2, c3 = st.columns(3)
 with c1:
     with st.container(border=True):
         st.markdown("**Variable independiente**")
-        st.markdown("Qué datos ve el modelo: Versión A (estatura y peso) o Versión B (+ posición del hombro respecto al cinturón, talla de playera o blusa y largo de torso).")
+        st.markdown("Qué datos ve el modelo: Versión A (estatura y peso) o Versión B (+ posición del hombro, talla de playera o blusa y largo de torso).")
 with c2:
     with st.container(border=True):
         st.markdown("**Variables dependientes**")
@@ -30,39 +58,12 @@ with c3:
         st.markdown("**Controles**")
         st.markdown("Mismo algoritmo, mismos hiperparámetros, misma partición de entrenamiento y prueba.")
 
-st.markdown("### Recolección (UPY, 2–5 de noviembre de 2026)")
-st.markdown(
-    """
-**Población:** estudiantes y personal de la Universidad Politécnica de Yucatán.
-**Muestra:** no probabilística por conveniencia; meta de al menos 30 mujeres y 30 hombres.
-**Unidad de observación:** cada participante con el cinturón de un mismo vehículo, en las mismas condiciones
-(limpio, con aire acondicionado y posición estándar del asiento).
-
-| Instrumento | Qué registra |
-|---|---|
-| Encuesta (Google Forms) | Datos sociodemográficos, comodidad y ajuste en escala Likert 1–5, historial de conducción |
-| Preguntas sobre el cuerpo | Estatura, peso, posición del hombro respecto al anclaje del cinturón, talla de playera o blusa y largo de las camisas en esa talla |
-| Preguntas de ajuste (lista de cotejo) | ¿Corta en el cuello? ¿La banda queda en el centro del hombro? ¿Presiona sobre el busto/pecho? |
-"""
-)
-
-st.markdown("### Procedimiento")
-st.markdown(
-    """
-1. Prueba piloto con 5 personas para afinar preguntas e instrucciones de medición.
-2. Aplicación de encuesta, medición y prueba de uso en sesiones.
-3. Registro con folios anónimos (P01, P02…).
-4. Limpieza en pandas, codificación y construcción de los datasets A y B.
-5. Entrenamiento de ambos modelos, cálculo de métricas y publicación en este dashboard.
-"""
-)
-
 st.markdown("### Ética")
 st.markdown(
     """
-- Consentimiento informado firmado y participación 100 % voluntaria.
-- Sin nombres, correos ni datos personales: solo folio.
-- Solo medidas antropométricas externas; no se piden datos de salud ni información íntima.
+- Consentimiento informado y participación 100 % voluntaria.
+- Sin nombres ni correos en las respuestas: cada persona se identifica solo con un folio.
+- No se piden datos de salud ni información íntima.
 - El sistema se usa para auditar datos y promover seguridad vial inclusiva, nunca para clasificar personas.
 """
 )
@@ -70,13 +71,11 @@ st.markdown(
 st.markdown("### Privacidad y seguridad de los datos")
 st.markdown(
     """
-- **Minimización:** solo se registran las medidas que usa el modelo; nada de nombres, correos, matrícula ni datos de salud.
-- **Seudonimización:** cada persona es un folio. La relación folio–nombre (necesaria solo para atender una solicitud de baja)
-  se guarda aparte, en papel bajo llave o en un archivo cifrado, y se destruye al cerrar el proyecto.
+- **Solo resultados agregados en público.** Esta plataforma muestra conteos y porcentajes por grupo; las
+  respuestas individuales nunca se publican ni se suben al repositorio. Las categorías con muy pocas personas
+  se agrupan para que nadie sea identificable, y los comentarios libres se resumen por tema, sin citarlos.
 - **Dónde viven los datos:** en una carpeta institucional con acceso solo para el equipo y verificación en dos pasos.
-  Nunca en WhatsApp, correos personales, memorias USB sin cifrar ni en este repositorio.
-- **Demo pública = solo datos simulados.** La carga de archivos está desactivada en la versión en línea; los datos reales
-  se analizan en la copia local del equipo y solo se publican resultados agregados por grupo.
+- **Carga de archivos solo en la copia local** del equipo; la versión en línea no acepta datos de participantes.
 - **Derechos de las personas:** cualquier participante puede pedir ver, corregir o retirar sus datos con su folio.
 """
 )
@@ -84,13 +83,13 @@ st.markdown(
 st.markdown("### Limitaciones")
 st.markdown(
     """
-- Muestra pequeña y no probabilística: los resultados no se generalizan a toda la población.
-- La comodidad es subjetiva; por eso se combina con preguntas concretas sobre cuello, hombro y busto.
-- Las proporciones del cuerpo se obtienen con preguntas sencillas (posición del hombro, talla y largo de
-  camisas) en lugar de cinta métrica: son menos precisas, así que se necesitan más participantes.
-- Con 30 + 30 participantes, la prueba de cada partición tiene ~9 mujeres; por eso EquiFit repite el
-  experimento en varias particiones y reporta promedio y variación.
-- La demo pública usa datos simulados hasta tener los datos de campo; no anticipa resultados.
+- Muestra pequeña (15 por grupo) y por conveniencia: los resultados describen a este grupo de la UPY y no se
+  generalizan a toda la población. Con esta muestra, solo las diferencias grandes alcanzan significancia.
+- Autorreporte sobre vehículos distintos: cada persona evaluó su vehículo habitual, así que el modelo de auto,
+  la posición del asiento y la regulación del anclaje varían entre participantes.
+- La mayoría viaja como copiloto (22 de 30) y es estudiante de 18 a 24 años.
+- La comodidad es subjetiva; por eso se combina con preguntas concretas sobre la posición de la banda y la zona de molestia.
+- La fase 1 no midió el cuerpo, así que todavía no se puede probar la hipótesis experimental A vs B.
 """
 )
 

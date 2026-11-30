@@ -22,15 +22,18 @@ st.logo(
     link="https://armando4322-2.github.io/EquiFit/",
 )
 
-paginas = [
+proyecto = [
     st.Page("vistas/inicio.py", title="Inicio", icon=":material/home:", default=True),
-    st.Page("vistas/auditoria.py", title="Auditoría A vs B", icon=":material/balance:"),
-    st.Page("vistas/datos.py", title="Datos y preguntas", icon=":material/query_stats:"),
-    st.Page("vistas/simulador.py", title="Pruébalo tú", icon=":material/accessibility_new:"),
-    st.Page("vistas/cargar.py", title="Cargar datos", icon=":material/upload_file:"),
+    st.Page("vistas/resultados.py", title="Resultados", icon=":material/insights:"),
     st.Page("vistas/metodologia.py", title="Metodología y equipo", icon=":material/menu_book:"),
 ]
+herramienta = [
+    st.Page("vistas/auditoria.py", title="Auditoría A vs B", icon=":material/balance:"),
+    st.Page("vistas/datos.py", title="Exploración de datos", icon=":material/query_stats:"),
+    st.Page("vistas/simulador.py", title="Pruébalo tú", icon=":material/accessibility_new:"),
+    st.Page("vistas/cargar.py", title="Cargar datos", icon=":material/upload_file:"),
+]
 
-nav = st.navigation(paginas)
-ui.barra_lateral()
+nav = st.navigation({"Proyecto": proyecto, "Herramienta de auditoría": herramienta})
+ui.barra_lateral(herramienta=nav.title in {p.title for p in herramienta})
 nav.run()

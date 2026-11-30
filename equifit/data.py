@@ -1,4 +1,4 @@
-"""Datos de EquiFit: simulación para la demo, validación y carga de datos reales.
+"""Datos de EquiFit: simulación para el ejemplo de la herramienta, validación y carga de datos reales.
 
 IMPORTANTE: los datos simulados NO son resultados del proyecto. Sirven para que
 el sistema de auditoría funcione antes de tener las respuestas de la encuesta.

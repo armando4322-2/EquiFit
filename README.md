@@ -10,7 +10,7 @@
 Un sistema que mide cuánto se equivoca un modelo de IA cuando los datos de diseño dejan fuera a las mujeres.
 Caso piloto: el cinturón de seguridad vehicular.
 
-[**Demo en vivo**](https://equifit.streamlit.app) · [Página del proyecto](https://armando4322-2.github.io/EquiFit/) · [Cómo ejecutarlo](#ejecutar-en-tu-computadora)
+[**Plataforma**](https://equifit.streamlit.app) · [**Resultados**](#resultados) · [Página del proyecto](https://armando4322-2.github.io/EquiFit/) · [Cómo ejecutarlo](#ejecutar-en-tu-computadora)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-2a78d6) ![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-eb6834) ![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-142029) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-6250d6)
 
@@ -27,6 +27,30 @@ Gran parte de los productos se diseñan con las proporciones del cuerpo masculin
 La consecuencia es medible: en choques frontales, las mujeres con cinturón tuvieron **73 % más probabilidad de lesión grave** que los hombres con cinturón, aun controlando la severidad del choque, la estatura, el índice de masa corporal y el año del vehículo ([Universidad de Virginia, 2019](https://archive.news.virginia.edu/content/study-new-cars-are-safer-women-most-likely-suffer-injury/)).
 
 Cuando los datos no describen a alguien, ni el producto ni los modelos de IA entrenados con esos datos lo atienden igual. A esto se le llama **brecha de datos de género**.
+
+## Resultados
+
+Encuestamos a **30 personas de la Universidad Politécnica de Yucatán (15 mujeres y 15 hombres)**, del 20 al 26 de noviembre de 2026, sobre cómo les queda el cinturón del vehículo que usan con más frecuencia.
+
+| Indicador | Mujeres | Hombres | Prueba exacta de Fisher |
+|---|:---:|:---:|:---:|
+| **Sintió presión en el pecho o busto** | **6 de 15** | **0 de 15** | **p = 0.017** |
+| La banda le cruza o le molesta en el cuello | 7 de 15 | 3 de 15 | p = 0.245 |
+| Sintió alguna molestia | 10 de 15 | 4 de 15 | p = 0.066 |
+| Ha modificado el uso del cinturón por incomodidad | 11 de 15 | 9 de 15 | p = 0.700 |
+| El cinturón le ajusta bien (regla del estudio) | 5 de 15 | 7 de 15 | p = 0.710 |
+
+- **La presión en el pecho o busto aparece solo en mujeres**, y es la única diferencia significativa con esta muestra.
+- **La banda solo cruzó el cuello de mujeres** (4 de 15, ningún hombre).
+- **La posición de la banda se relaciona con la comodidad:** sobre el cuello, 2.0 de 5; sobre el centro del hombro, 4.0 (Kruskal-Wallis, p = 0.004).
+- **La comodidad general es parecida** en ambos grupos (3.27 contra 3.53; Mann-Whitney, p = 0.569): un promedio esconde que la molestia se concentra en zonas distintas del cuerpo.
+- **20 de 30 personas han modificado cómo usan el cinturón** por incomodidad; 12 lo han pasado bajo el brazo o tras la espalda.
+
+Con 15 personas por grupo, solo las diferencias grandes alcanzan significancia. Los resultados describen a este grupo y no se generalizan a toda la población. Gráficas y detalle en la página **Resultados** de la plataforma.
+
+**Qué falta:** esta encuesta no recolectó medidas del cuerpo, así que la comparación experimental A vs B queda para la siguiente fase. La encuesta con esas preguntas ya está lista en [`instrumentos/`](instrumentos/).
+
+Los resultados publicados son solo agregados ([`resultados/encuesta_2026.json`](resultados/encuesta_2026.json)), generados con [`scripts/resultados_encuesta.py`](scripts/resultados_encuesta.py). Las respuestas individuales nunca se suben al repositorio.
 
 ## La solución
 
@@ -46,19 +70,20 @@ Ambos predicen si el cinturón **ajusta bien (1)** o **no ajusta / genera molest
 
 <p align="center"><img src="docs/img/auditoria.jpg" alt="Pantalla de auditoría A vs B" width="88%"></p>
 
-## Qué hace la demo
+## Qué hace la plataforma
 
 | Página | Para qué sirve |
 |---|---|
+| **Resultados** | Los resultados reales de la encuesta, con gráficas y pruebas estadísticas. |
 | **Auditoría A vs B** | Exactitud global, error por grupo, tasa de **falso «seguro»** (cuántas veces el modelo aprueba un cinturón que no ajusta) y métricas de equidad. Incluye un **escenario histórico** que entrena con muy pocas mujeres. |
-| **Datos y preguntas** | Responde la pregunta descriptiva (frecuencia de molestias por grupo) y la correlacional (distancia al «estándar masculino» vs. incomodidad, con Spearman o Pearson según normalidad). |
-| **Pruébalo tú** | Para el stand: la persona escribe su estatura y peso y ve si los dos modelos coinciden. |
+| **Exploración de datos** | Responde la pregunta descriptiva (frecuencia de molestias por grupo) y la correlacional (distancia al «estándar masculino» vs. incomodidad, con Spearman o Pearson según normalidad). |
+| **Pruébalo tú** | La persona contesta como en la encuesta y ve si los dos modelos coinciden. |
 | **Cargar datos** | Sube los datos de campo (un archivo o los tres instrumentos por separado, unidos por `folio`). Todo se recalcula. |
 | **Metodología y equipo** | Diseño experimental, ética y limitaciones. |
 
 <p align="center"><img src="docs/img/simulador.jpg" alt="Pantalla Pruébalo tú" width="88%"></p>
 
-## Diseño experimental
+## Diseño experimental (fase 2)
 
 **Pregunta de investigación (aplicada / experimental):** ¿Reduce la brecha de error entre mujeres y hombres entrenar el modelo de ajuste con variables antropométricas femeninas (torso, hombro y busto), frente a entrenarlo solo con el dataset basado en el estándar masculino?
 
@@ -77,9 +102,9 @@ La paridad demográfica pide que el modelo diga «ajusta» igual de seguido a mu
 
 ## Sobre los datos
 
-> **La demo usa datos simulados hasta terminar el trabajo de campo (2 al 5 de noviembre de 2026).** No son resultados del proyecto.
+> **La auditoría A vs B de la plataforma usa un ejemplo con datos sintéticos** hasta completar la fase de medidas del cuerpo. Cada pantalla lo indica. Los resultados de la encuesta son reales.
 
-Los datos simulados tienen exactamente el esquema de nuestros instrumentos (encuesta, preguntas sobre el cuerpo y lista de cotejo). Sus supuestos están documentados en [`equifit/data.py`](equifit/data.py): distribuciones de referencia para población adulta y un anclaje de cinturón regulable pensado para un hombre promedio. Sirven para que el sistema de auditoría funcione y se pueda revisar antes de tener los datos reales.
+Los datos sintéticos tienen exactamente el esquema de nuestros instrumentos (encuesta, preguntas sobre el cuerpo y lista de cotejo). Sus supuestos están documentados en [`equifit/data.py`](equifit/data.py): distribuciones de referencia para población adulta y un anclaje de cinturón regulable pensado para un hombre promedio. Sirven para que el sistema de auditoría funcione y se pueda revisar antes de tener los datos reales.
 
 Con los datos simulados (300 participantes, 15 repeticiones), el Modelo B baja el error en mujeres de ~38 % a ~30 % y gana en el 87 % de las repeticiones. Con 100 o 200 participantes la diferencia ya no es concluyente: las preguntas sin cinta métrica son menos precisas, así que la muestra tiene que ser grande.
 
@@ -140,7 +165,10 @@ EquiFit/
 │   ├── metrics.py         # Métricas de desempeño y equidad
 │   ├── analysis.py        # Preguntas descriptiva y correlacional
 │   └── ui.py              # Estado, caché, estilos y gráficas
-├── scripts/auditoria.py   # Auditoría por terminal
+├── scripts/
+│   ├── auditoria.py           # Auditoría por terminal
+│   └── resultados_encuesta.py # Genera los resultados agregados de la encuesta
+├── resultados/            # Resultados agregados publicados (sin datos individuales)
 ├── datos/                 # Plantilla y ejemplo simulado (nunca datos crudos)
 ├── instrumentos/          # Formularios de Google (consentimiento y encuesta) y su guía
 ├── docs/                  # Página del proyecto (GitHub Pages) y códigos QR
@@ -154,7 +182,7 @@ EquiFit maneja medidas corporales de personas reales, así que la privacidad es 
 | Riesgo | Control |
 |---|---|
 | Identificar a una persona por sus medidas | Solo folios; sin nombres, correos ni matrícula. Resultados públicos solo agregados por grupo |
-| Que los datos salgan del equipo | La demo pública **no acepta archivos**: solo datos simulados. Los datos reales se analizan en la copia local |
+| Que los datos salgan del equipo | La plataforma pública **no acepta archivos** y solo publica resultados agregados. Las respuestas individuales se analizan en la copia local |
 | Fuga desde el repositorio | `.gitignore` bloquea todo `datos/` salvo plantilla y ejemplo; sin credenciales en el código |
 | Archivos maliciosos o pesados | Carga limitada a 5 MB, solo `.csv` y `.xlsx`, validación de columnas y rangos |
 | Fórmulas ocultas en CSV exportados | Las descargas neutralizan celdas que empiezan con `=`, `+`, `-` o `@` |
@@ -172,9 +200,11 @@ Para reportar un problema de seguridad, consulta [SECURITY.md](SECURITY.md).
 
 ## Limitaciones
 
-- Muestra pequeña y no probabilística: los resultados no se generalizan a toda la población.
-- La comodidad es subjetiva; por eso se combina con medición y lista de cotejo.
-- Un solo vehículo y un solo cinturón: es una prueba controlada, no una evaluación de la industria.
+- Muestra pequeña (15 por grupo) y por conveniencia: los resultados no se generalizan a toda la población.
+- Autorreporte sobre vehículos distintos: cada persona evaluó su vehículo habitual, así que el modelo de auto, la posición del asiento y la regulación del anclaje varían.
+- La mayoría viaja como copiloto y es estudiante de 18 a 24 años.
+- La comodidad es subjetiva; por eso se combina con preguntas concretas sobre la posición de la banda y la zona de molestia.
+- La primera fase no midió el cuerpo, así que la hipótesis experimental A vs B sigue pendiente.
 
 ## Equipo
 

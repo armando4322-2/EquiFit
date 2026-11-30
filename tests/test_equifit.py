@@ -103,3 +103,13 @@ def test_exportacion_de_google_forms():
     for c in C.ESCALAS:  # las opciones de texto vuelven exactamente al mismo valor ordinal
         assert (limpio[c].values == base[c].values).all(), c
     assert (limpio[C.COL_OBJETIVO].values == base[C.COL_OBJETIVO].values).all()
+
+
+def test_resultados_publicados_son_solo_agregados():
+    import json
+    from pathlib import Path
+    r = json.loads(Path("resultados/encuesta_2026.json").read_text(encoding="utf-8"))
+    texto = json.dumps(r, ensure_ascii=False)
+    assert "P0" not in texto                      # ningún folio individual
+    assert all(v >= 3 for cat in r["perfil"].values() for v in cat.values())  # sin celdas diminutas
+    assert r["n"]["Mujer"] + r["n"]["Hombre"] == r["n_total"]

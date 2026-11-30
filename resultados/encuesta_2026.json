@@ -1,0 +1,190 @@
+{
+  "titulo": "Encuesta EquiFit 2026",
+  "fechas": [
+    "2026-11-20",
+    "2026-11-26"
+  ],
+  "n": {
+    "Mujer": 15,
+    "Hombre": 15
+  },
+  "n_total": 30,
+  "perfil": {
+    "edad": {
+      "18 a 20 años": 18,
+      "21 a 24 años": 8,
+      "25 años o más": 4
+    },
+    "rol": {
+      "Estudiante": 26,
+      "Docentes y personal": 4
+    },
+    "lugar": {
+      "Copiloto": 22,
+      "Conductor(a) o asiento trasero": 8
+    },
+    "regulable": {
+      "Sí": 13,
+      "No sé": 12,
+      "No": 5
+    }
+  },
+  "indicadores": [
+    {
+      "clave": "presion_busto",
+      "texto": "Sintió presión en el pecho o busto",
+      "Mujer": 6,
+      "Hombre": 0,
+      "p_fisher": 0.0169
+    },
+    {
+      "clave": "cuello_corta",
+      "texto": "La banda le cruza o le molesta en el cuello",
+      "Mujer": 7,
+      "Hombre": 3,
+      "p_fisher": 0.2451
+    },
+    {
+      "clave": "alguna_molestia",
+      "texto": "Sintió alguna molestia",
+      "Mujer": 10,
+      "Hombre": 4,
+      "p_fisher": 0.0656
+    },
+    {
+      "clave": "conducta_insegura",
+      "texto": "Ha modificado el uso del cinturón por incomodidad",
+      "Mujer": 11,
+      "Hombre": 9,
+      "p_fisher": 0.6999
+    },
+    {
+      "clave": "bajo_brazo_o_espalda",
+      "texto": "Ha pasado la banda bajo el brazo o tras la espalda",
+      "Mujer": 6,
+      "Hombre": 6,
+      "p_fisher": 1.0
+    },
+    {
+      "clave": "ajusta",
+      "texto": "El cinturón le ajusta bien (regla del estudio)",
+      "Mujer": 5,
+      "Hombre": 7,
+      "p_fisher": 0.7104
+    },
+    {
+      "clave": "usa_siempre",
+      "texto": "Usa siempre el cinturón",
+      "Mujer": 6,
+      "Hombre": 6,
+      "p_fisher": 1.0
+    }
+  ],
+  "likert": [
+    {
+      "clave": "comodidad",
+      "texto": "Comodidad del cinturón",
+      "media": {
+        "Mujer": 3.27,
+        "Hombre": 3.53
+      },
+      "mediana": {
+        "Mujer": 3.0,
+        "Hombre": 4.0
+      },
+      "distribucion": {
+        "Mujer": [
+          1,
+          3,
+          4,
+          5,
+          2
+        ],
+        "Hombre": [
+          0,
+          1,
+          6,
+          7,
+          1
+        ]
+      },
+      "p_mann_whitney": 0.569
+    },
+    {
+      "clave": "ajuste",
+      "texto": "Ajuste del cinturón",
+      "media": {
+        "Mujer": 3.33,
+        "Hombre": 3.53
+      },
+      "mediana": {
+        "Mujer": 3.0,
+        "Hombre": 3.0
+      },
+      "distribucion": {
+        "Mujer": [
+          1,
+          2,
+          5,
+          5,
+          2
+        ],
+        "Hombre": [
+          0,
+          2,
+          6,
+          4,
+          3
+        ]
+      },
+      "p_mann_whitney": 0.7291
+    }
+  ],
+  "banda": {
+    "categorias": [
+      "Sobre el cuello",
+      "Entre el cuello y el hombro",
+      "Sobre el centro del hombro",
+      "En el borde del hombro o sobre el brazo"
+    ],
+    "por_genero": {
+      "Mujer": [
+        4,
+        4,
+        6,
+        1
+      ],
+      "Hombre": [
+        0,
+        6,
+        7,
+        2
+      ]
+    },
+    "comodidad_media": [
+      2.0,
+      3.1,
+      4.0,
+      3.67
+    ],
+    "n": [
+      4,
+      10,
+      13,
+      3
+    ],
+    "p_kruskal": 0.0037
+  },
+  "comentarios": {
+    "escritos": 10,
+    "cuello": 3,
+    "se_sale_del_hombro": 1,
+    "pide_ajustar_altura": 1,
+    "le_quedo_bien": 4
+  },
+  "global": {
+    "conducta_insegura": 20,
+    "bajo_brazo_o_espalda": 12,
+    "usa_siempre": 12
+  }
+}

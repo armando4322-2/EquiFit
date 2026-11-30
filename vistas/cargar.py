@@ -10,7 +10,7 @@ from equifit import data as D
 
 st.markdown("# Cargar datos de campo")
 st.markdown(
-    "Sube los datos reales y toda la demo (auditoría, preguntas y simulador) se recalcula con ellos. "
+    "Sube los datos reales y toda la herramienta (auditoría, exploración y simulador) se recalcula con ellos. "
     "Puedes subir **un archivo combinado** o **los tres instrumentos por separado** "
     "(se unen por la columna `folio`). El CSV que exporta la encuesta en línea de Google Forms se reconoce "
     "y se convierte solo."
@@ -45,7 +45,7 @@ st.download_button(
 def es_copia_local() -> bool:
     """La carga de archivos solo se habilita en la copia local del equipo.
 
-    En la demo pública (Streamlit Cloud) los datos se procesarían en servidores
+    En la plataforma pública (Streamlit Cloud) los datos se procesarían en servidores
     de terceros fuera de México; por política del proyecto, ahí solo se usan
     datos simulados. EQUIFIT_PERMITIR_CARGA=1 la habilita a propósito.
     """
@@ -65,7 +65,7 @@ def leer(f) -> pd.DataFrame:
 
 
 class _Ejemplo:
-    """Archivo de ejemplo con datos simulados, para mostrar la carga en la demo pública."""
+    """Archivo de ejemplo con datos simulados, para mostrar la carga en la plataforma pública."""
     name = "demo_simulado.csv"
 
     def read(self):
@@ -80,7 +80,7 @@ if es_copia_local():
     )
 else:
     st.info(
-        "**En la demo pública no se suben datos de participantes.** Este servidor está fuera de México y "
+        "**En la plataforma pública no se suben datos de participantes.** Este servidor está fuera de México y "
         "es compartido, así que por política del proyecto aquí solo se usan datos simulados. Los datos reales "
         "se cargan en la copia local del equipo (`streamlit run app.py` en una computadora del equipo), "
         "donde nunca salen del equipo. Puedes probar cómo funciona la carga con el archivo de ejemplo.",
@@ -115,7 +115,7 @@ if archivos:
         n_h = int((limpio[C.COL_GENERO] == "Hombre").sum())
         st.success(f"Datos válidos: {len(limpio)} participantes ({n_m} mujeres, {n_h} hombres).")
         st.dataframe(limpio.head(20), hide_index=True, width="stretch")
-        if st.button("Usar estos datos en toda la demo", type="primary"):
+        if st.button("Usar estos datos en toda la herramienta", type="primary"):
             st.session_state["df_real"] = limpio
             st.session_state["usar_reales"] = True
             st.switch_page("vistas/auditoria.py")

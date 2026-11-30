@@ -1,14 +1,14 @@
+import json
+from pathlib import Path
+
 import streamlit as st
 
-from equifit import config as C
-from equifit import ui
-
-df, es_real = ui.datos_actuales()
+R = json.loads((Path(__file__).resolve().parents[1] / "resultados" / "encuesta_2026.json").read_text(encoding="utf-8"))
+ind = {i["clave"]: i for i in R["indicadores"]}
+n = R["n"]
 
 st.image("docs/logo/EquiFit_horizontal_color.svg", width=340)
-st.markdown(
-    "#### Auditoría de la brecha de datos de género en el diseño de productos"
-)
+st.markdown("#### Auditoría de la brecha de datos de género en el diseño de productos")
 st.markdown(
     '<p class="ef-sub">Caso piloto: el cinturón de seguridad vehicular · Universidad Politécnica de Yucatán</p>',
     unsafe_allow_html=True,
@@ -25,8 +25,9 @@ están en los datos, el producto parece funcionar "para todos", pero no es así.
 Y los modelos de inteligencia artificial que aprenden de esos datos heredan el mismo
 punto ciego.
 
-**EquiFit** mide ese punto ciego. Entrenamos el mismo algoritmo dos veces, con los
-mismos participantes, y solo cambiamos qué datos ve:
+**EquiFit** hace dos cosas. Primero, **pregunta**: encuestamos a mujeres y hombres sobre
+cómo les queda el cinturón de seguridad. Segundo, **audita**: compara un modelo entrenado
+con los datos de siempre contra uno que incluye el cuerpo de las mujeres.
 """
     )
     a, b = st.columns(2)
@@ -46,43 +47,40 @@ mismos participantes, y solo cambiamos qué datos ve:
         )
     st.write("")
     st.markdown(
-        "Si el Modelo B se equivoca menos con las mujeres, la evidencia es clara: "
-        "**incluir los datos de la otra mitad de la población hace que los sistemas sean "
-        "más precisos y más seguros.** El cinturón es nuestra prueba de campo, pero el "
-        "método sirve para auditar cualquier producto o servicio."
+        "El cinturón es nuestro caso de estudio, pero el método sirve para auditar cualquier "
+        "producto o servicio que se ajusta al cuerpo."
     )
 
 with der:
+    pb, cu = ind["presion_busto"], ind["cuello_corta"]
     with st.container(border=True):
-        st.markdown("**Resultado con los datos actuales**")
-        with st.spinner("Entrenando los dos modelos…"):
-            rep = ui.repetido(df, 15, None)
-        from equifit import model as M
-
-        res = M.resumir_repetido(rep)
-        ea, eb = res.loc["error_mujeres", "A_media"], res.loc["error_mujeres", "B_media"]
-        c1, c2 = st.columns(2)
-        c1.metric("Error en mujeres · Modelo A", ui.pct(ea))
-        c2.metric("Error en mujeres · Modelo B", ui.pct(eb), delta=f"{(eb - ea) * 100:+.0f} pts", delta_color="inverse")
-        pa, pb = res.loc["precision_global", "A_media"], res.loc["precision_global", "B_media"]
-        c3, c4 = st.columns(2)
-        c3.metric("Exactitud global · A", ui.pct(pa))
-        c4.metric("Exactitud global · B", ui.pct(pb), delta=f"{(pb - pa) * 100:+.0f} pts")
-        st.caption("Promedio de 15 particiones de entrenamiento/prueba.")
-    ui.aviso_fuente(es_real, df)
+        st.markdown(f"**Lo que encontramos** · encuesta a {R['n_total']} personas")
+        st.markdown(
+            f'<div class="ef-grande" style="color:var(--rosa-fuerte)">{pb["Mujer"]} de {n["Mujer"]}</div>'
+            f'<p style="margin:.4rem 0 1rem">mujeres sintieron presión del cinturón en el pecho o busto. '
+            f'<b>Ningún hombre lo reportó.</b></p>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            f'- A **{cu["Mujer"]} de {n["Mujer"]} mujeres** la banda les cruza o molesta en el cuello '
+            f'(contra {cu["Hombre"]} de {n["Hombre"]} hombres).\n'
+            f'- **{R["global"]["conducta_insegura"]} de {R["n_total"]} personas** han modificado cómo usan '
+            "el cinturón por incomodidad."
+        )
+        st.page_link("vistas/resultados.py", label="Ver todos los resultados", icon=":material/arrow_forward:")
 
 st.write("")
-st.markdown("### Recorre la demo")
+st.markdown("### Explora el proyecto")
 c1, c2, c3, c4 = st.columns(4)
 with c1:
-    st.page_link("vistas/auditoria.py", label="Auditoría A vs B", icon=":material/balance:")
-    st.caption("Las métricas de exactitud y equidad de los dos modelos, lado a lado.")
+    st.page_link("vistas/resultados.py", label="Resultados", icon=":material/insights:")
+    st.caption("Qué encontramos en la encuesta, con sus pruebas estadísticas.")
 with c2:
-    st.page_link("vistas/simulador.py", label="Pruébalo tú", icon=":material/accessibility_new:")
-    st.caption("Escribe tus medidas y mira qué opina cada modelo.")
+    st.page_link("vistas/auditoria.py", label="Auditoría A vs B", icon=":material/balance:")
+    st.caption("La herramienta que compara el modelo estándar contra el inclusivo.")
 with c3:
-    st.page_link("vistas/datos.py", label="Datos y preguntas", icon=":material/query_stats:")
-    st.caption("Frecuencia de molestias por grupo y su relación con las medidas.")
+    st.page_link("vistas/simulador.py", label="Pruébalo tú", icon=":material/accessibility_new:")
+    st.caption("Contesta como en la encuesta y mira qué opina cada modelo.")
 with c4:
-    st.page_link("vistas/cargar.py", label="Cargar datos", icon=":material/upload_file:")
-    st.caption("Sube los datos de campo y recalcula toda la auditoría.")
+    st.page_link("vistas/metodologia.py", label="Metodología y equipo", icon=":material/menu_book:")
+    st.caption("Cómo se hizo el estudio, sus límites y quiénes lo hicimos.")

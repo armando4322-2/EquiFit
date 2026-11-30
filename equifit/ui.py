@@ -86,28 +86,35 @@ def aviso_fuente(es_real: bool, df: pd.DataFrame):
         )
     else:
         st.markdown(
-            f'<div class="ef-aviso"><b>Datos simulados para demostración.</b> {len(df)} participantes '
-            f"ficticios ({n_m} mujeres, {n_h} hombres) generados con el mismo esquema que los instrumentos "
-            "del estudio. No son resultados del proyecto: se reemplazan por las respuestas reales de la encuesta "
-            "en «Cargar datos».</div>",
+            f'<div class="ef-aviso"><b>Ejemplo con datos sintéticos.</b> Esta herramienta muestra cómo funciona la '
+            f"auditoría con {len(df)} participantes ficticios ({n_m} mujeres, {n_h} hombres). Estos números no son "
+            "resultados del estudio: los resultados reales de la encuesta están en «Resultados». La auditoría con datos "
+            "reales necesita medidas del cuerpo, que se cargan en «Cargar datos».</div>",
             unsafe_allow_html=True,
         )
 
 
-def barra_lateral():
+def barra_lateral(herramienta: bool = True):
     s = st.session_state
     with st.sidebar:
-        st.markdown("### Fuente de datos")
+        if not herramienta:
+            st.caption(
+                "EquiFit · Proyecto Integrador I · TSU en Ciencia de Datos 3°B · "
+                "Universidad Politécnica de Yucatán"
+            )
+            st.link_button("Ver código en GitHub", REPO_URL, width="stretch")
+            return
+        st.markdown("### Datos de la herramienta")
         if s.get("df_real") is not None:
             s["usar_reales"] = st.toggle("Usar datos reales cargados", value=s.get("usar_reales", True))
         if not s.get("usar_reales") or s.get("df_real") is None:
             s["sim_n"] = st.slider(
-                "Participantes simulados", 60, 600, s.get("sim_n", 300), step=20,
-                help="La meta del protocolo es 30 mujeres + 30 hombres (60). Prueba con 60 para ver cuánto pesa el azar con muestras pequeñas.",
+                "Participantes del ejemplo", 60, 600, s.get("sim_n", 300), step=20,
+                help="Tamaño del conjunto sintético. Prueba con 60 para ver cuánto pesa el azar con muestras pequeñas.",
             )
             s["sim_semilla"] = st.number_input(
-                "Semilla de simulación", 0, 9999, s.get("sim_semilla", C.SEMILLA),
-                help="Cambia la semilla para generar otra muestra ficticia.",
+                "Semilla del ejemplo", 0, 9999, s.get("sim_semilla", C.SEMILLA),
+                help="Cambia la semilla para generar otro conjunto ficticio.",
             )
         st.divider()
         st.caption(

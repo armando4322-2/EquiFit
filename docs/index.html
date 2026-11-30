@@ -31,8 +31,8 @@
     --lavanda: #ece3f6;
     --cinta: #5b3a95;
     --cinta-2: #6a4ba6;
-    --a: #eb6834;           /* Modelo A (igual que en la demo) */
-    --b: #2a78d6;           /* Modelo B (igual que en la demo) */
+    --a: #eb6834;           /* Modelo A (igual que en la plataforma) */
+    --b: #2a78d6;           /* Modelo B (igual que en la plataforma) */
     --medida: 1120px;
   }
   * { box-sizing: border-box; }
@@ -143,6 +143,15 @@
   .qr p { margin: 0 0 16px; color: var(--tinta-2); font-size: .95rem; }
   .aviso { margin-top: 28px; padding: 14px 18px; border-left: 4px solid #eda100; background: #fff6df; border-radius: 6px; font-size: .95rem; max-width: 62ch; }
 
+  .hallazgo { margin: 32px 0 8px; padding: 28px 32px; background: var(--rosa-suave); border-radius: 14px; max-width: 760px; }
+  .hallazgo .par { display: flex; flex-wrap: wrap; gap: 48px; }
+  .hallazgo .num { display: block; font-variation-settings: "wdth" 125; font-weight: 900; font-size: clamp(2.8rem, 7vw, 4.4rem); line-height: 1; color: var(--tinta); }
+  .hallazgo .num.rosa { color: var(--rosa-fuerte); }
+  .hallazgo .etq { display: block; margin-top: 6px; color: var(--tinta-2); font-weight: 600; }
+  .hallazgo p { margin: 18px 0 0; max-width: 56ch; }
+  .hallazgos { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .hallazgos strong { display: block; margin-bottom: 6px; }
+  .hallazgos span { color: var(--tinta-2); font-size: .97rem; }
   .productos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding: 0; list-style: none; }
   .productos li { padding: 8px 14px; border: 1px solid var(--rosa); border-radius: 999px; background: var(--rosa-suave); font-size: .95rem; }
 
@@ -164,6 +173,7 @@
   @media (max-width: 860px) {
     .dato, .demo, .equipo, footer .envoltura { grid-template-columns: 1fr; gap: 32px; }
     .pasos { grid-template-columns: 1fr; gap: 22px; }
+    .hallazgos { grid-template-columns: 1fr; gap: 20px; }
     .pasos li { padding: 0 0 0 56px; }
     .pasos li::before { position: absolute; left: 0; top: 0; margin: 0; }
     .pasos li::after { display: none; }
@@ -176,7 +186,7 @@
     .barra nav { gap: 14px; }
   }
   @media (max-width: 480px) {
-    .barra nav a:first-child { display: none; }
+    .barra nav a:first-child, .barra nav a:last-child { display: none; }
   }
 </style>
 </head>
@@ -187,7 +197,8 @@
     <a class="marca" href="#"><img src="logo/EquiFit_horizontal_color.svg" alt="EquiFit" width="160" height="42"></a>
     <nav aria-label="Principal">
       <a href="#como">Cómo funciona</a>
-      <a class="js-demo" href="https://equifit.streamlit.app">Demo</a>
+      <a href="#resultados">Resultados</a>
+      <a class="js-demo" href="https://equifit.streamlit.app">Plataforma</a>
       <a href="https://github.com/armando4322-2/EquiFit">GitHub</a>
     </nav>
   </div>
@@ -200,8 +211,8 @@
         <h1>Un cinturón pensado para un solo cuerpo.</h1>
         <p class="lead">El maniquí de choque más usado se basó en un hombre de 1.75 m y 77 kg. EquiFit audita qué pasa cuando los datos con los que se diseña un producto dejan fuera a la mitad de las personas que lo usan.</p>
         <div class="acciones">
-          <a class="boton primario js-demo" href="https://equifit.streamlit.app">Abrir la demo</a>
-          <a class="boton secundario" href="https://github.com/armando4322-2/EquiFit">Ver el código</a>
+          <a class="boton primario" href="#resultados">Ver los resultados</a>
+          <a class="boton secundario js-demo" href="https://equifit.streamlit.app">Abrir la plataforma</a>
         </div>
         <p class="subtitulo">Auditoría de sesgo antropométrico en sistemas de seguridad pasiva mediante aprendizaje automático. Universidad Politécnica de Yucatán.</p>
       </div>
@@ -237,11 +248,31 @@
     </div>
   </section>
 
+  <section id="resultados" aria-labelledby="t-resultados">
+    <div class="envoltura">
+      <h2 id="t-resultados">Lo que encontramos en la UPY.</h2>
+      <div class="prosa"><p>Encuestamos a 30 personas de la Universidad Politécnica de Yucatán (15 mujeres y 15 hombres), del 20 al 26 de noviembre de 2026, sobre cómo les queda el cinturón del vehículo que usan con más frecuencia.</p></div>
+      <div class="hallazgo">
+        <div class="par">
+          <div><span class="num rosa">6 de 15</span><span class="etq">mujeres</span></div>
+          <div><span class="num">0 de 15</span><span class="etq">hombres</span></div>
+        </div>
+        <p>sintieron presión del cinturón en el pecho o busto. Es una diferencia estadísticamente significativa (prueba exacta de Fisher, p = 0.017).</p>
+      </div>
+      <ul class="hallazgos">
+        <li><strong>La banda solo cruzó el cuello de mujeres.</strong><span>4 de 15 mujeres y ningún hombre. En total, a 7 de 15 mujeres la banda les cruza o molesta en el cuello, contra 3 de 15 hombres.</span></li>
+        <li><strong>La posición de la banda se relaciona con la comodidad.</strong><span>Sobre el cuello, la comodidad media es 2.0 de 5; sobre el centro del hombro, 4.0 (Kruskal-Wallis, p = 0.004).</span></li>
+        <li><strong>La incomodidad lleva a usos inseguros.</strong><span>20 de 30 personas han modificado cómo usan el cinturón por incomodidad, y 12 lo han pasado bajo el brazo o tras la espalda.</span></li>
+      </ul>
+      <p class="controles">Muestra pequeña y por conveniencia, con autorreporte: los resultados describen a este grupo y no se generalizan a toda la población. <a class="js-demo-resultados" href="https://equifit.streamlit.app/resultados">Ver todos los resultados y sus pruebas</a>.</p>
+    </div>
+  </section>
+
   <section id="como" aria-labelledby="t-como">
     <div class="envoltura">
       <h2 id="t-como">El mismo algoritmo, entrenado dos veces.</h2>
       <div class="prosa">
-        <p>Durante nuestro trabajo de campo (2 al 5 de noviembre de 2026) medimos a estudiantes y personal de la UPY y les pedimos usar el cinturón de un mismo vehículo. Con esos datos entrenamos dos modelos que predicen si el cinturón le ajusta bien a una persona. Lo único que cambia entre ellos es qué medidas pueden ver.</p>
+        <p>La herramienta de EquiFit entrena dos modelos que predicen si el cinturón le ajusta bien a una persona. Lo único que cambia entre ellos es qué medidas pueden ver. Es la siguiente fase del estudio: la encuesta con las medidas del cuerpo ya está lista y la plataforma la procesa automáticamente.</p>
       </div>
 
       <div class="comparacion" role="table" aria-label="Variables que ve cada modelo">
@@ -273,11 +304,11 @@
     <div class="envoltura">
       <h2 id="t-proceso">De la encuesta a la auditoría.</h2>
       <ol class="pasos">
-        <li><strong>Consentimiento</strong><p>Participación voluntaria y anónima, con folio en lugar de nombre.</p></li>
-        <li><strong>Encuesta</strong><p>Comodidad y ajuste del cinturón en escala del 1 al 5.</p></li>
-        <li><strong>Tu cuerpo</strong><p>Estatura, peso, dónde queda tu hombro respecto al cinturón y tu talla.</p></li>
-        <li><strong>Prueba de uso</strong><p>¿Corta en el cuello? ¿Presiona el busto? ¿El anclaje se adapta?</p></li>
-        <li><strong>Auditoría</strong><p>Entrenamos A y B y comparamos sus errores por grupo.</p></li>
+        <li><strong>Consentimiento</strong><p>Participación voluntaria, con folio en lugar de nombre.</p></li>
+        <li><strong>Encuesta</strong><p>30 personas evaluaron el cinturón de su vehículo habitual.</p></li>
+        <li><strong>Análisis</strong><p>Comparamos molestias y comodidad entre mujeres y hombres.</p></li>
+        <li><strong>Medidas del cuerpo</strong><p>Siguiente fase: estatura, peso, hombro y talla.</p></li>
+        <li><strong>Auditoría</strong><p>Entrenar A y B y comparar sus errores por grupo.</p></li>
       </ol>
     </div>
   </section>
@@ -285,20 +316,20 @@
   <section aria-labelledby="t-demo">
     <div class="envoltura demo">
       <div>
-        <h2 id="t-demo">Lo que puedes hacer en la demo.</h2>
+        <h2 id="t-demo">La plataforma EquiFit.</h2>
         <ul class="funciones">
+          <li><strong>Resultados</strong><span>Lo que encontramos en la encuesta, con gráficas y pruebas estadísticas.</span></li>
           <li><strong>Auditoría A vs B</strong><span>Exactitud, error por grupo y la tasa de falso «seguro»: cuántas veces el modelo aprueba un cinturón que no ajusta.</span></li>
-          <li><strong>Pruébalo tú</strong><span>Escribe tu estatura y peso y mira si los dos modelos coinciden contigo.</span></li>
-          <li><strong>Escenario histórico</strong><span>Entrena con una base donde casi no hay mujeres y observa cómo crece el error.</span></li>
-          <li><strong>Cargar datos de campo</strong><span>Sube la encuesta, las medidas y la lista de cotejo; todo se recalcula al momento.</span></li>
+          <li><strong>Pruébalo tú</strong><span>Contesta como en la encuesta y mira si los dos modelos coinciden contigo.</span></li>
+          <li><strong>Cargar datos</strong><span>Sube las respuestas de la encuesta y toda la auditoría se recalcula.</span></li>
         </ul>
-        <p class="aviso">La demo pública usa datos simulados con el mismo formato que nuestra encuesta. No son resultados del estudio: las respuestas reales se analizan en la copia local del equipo.</p>
+        <p class="aviso">Los resultados de la encuesta son reales. La auditoría A vs B se muestra con un ejemplo de datos sintéticos hasta completar la fase de medidas del cuerpo; la plataforma lo indica en cada pantalla.</p>
       </div>
       <div class="qr">
-        <img src="qr-demo.svg" alt="Código QR que abre la demo de EquiFit">
-        <p>Escanea para abrir la demo en tu teléfono.</p>
-        <a class="boton primario js-demo" href="https://equifit.streamlit.app">Abrir la demo</a>
-        <p class="nota">Si la demo estuvo un rato sin visitas, puede tardar hasta un minuto en abrir. Si aparece «This app has gone to sleep», presiona el botón para despertarla.</p>
+        <img src="qr-demo.svg" alt="Código QR que abre la plataforma EquiFit">
+        <p>Escanea para abrir la plataforma en tu teléfono.</p>
+        <a class="boton primario js-demo" href="https://equifit.streamlit.app">Abrir la plataforma</a>
+        <p class="nota">Si la plataforma estuvo un rato sin visitas, puede tardar hasta un minuto en abrir. Si aparece «This app has gone to sleep», presiona el botón para despertarla.</p>
       </div>
     </div>
   </section>
@@ -322,7 +353,7 @@
     <div class="envoltura equipo">
       <div>
         <h2 id="t-equipo">Equipo 2 · Ciencia de Datos UPY</h2>
-        <p class="meta">TSU en Ciencia de Datos, 3°B · Proyecto Integrador I<br>Docente: Omar Adrián Ortiz Monzón<br>InnovaFest Mérida · 4 de noviembre de 2026</p>
+        <p class="meta">TSU en Ciencia de Datos, 3°B · Proyecto Integrador I<br>Docente: Omar Adrián Ortiz Monzón<br>Presentado en InnovaFest Mérida, 4 de noviembre de 2026</p>
         <p class="contacto">Contacto: <a href="mailto:2509202@upy.edu.mx">2509202@upy.edu.mx</a></p>
       </div>
       <ul>
@@ -354,9 +385,10 @@
 </footer>
 
 <script>
-  // Cambia aquí la dirección de la demo si Streamlit asigna otra.
+  // Cambia aquí la dirección de la plataforma si Streamlit asigna otra.
   const DEMO_URL = "https://equifit.streamlit.app";
   document.querySelectorAll(".js-demo").forEach(a => a.href = DEMO_URL);
+  document.querySelectorAll(".js-demo-resultados").forEach(a => a.href = DEMO_URL.replace(/\/$/, "") + "/resultados");
 </script>
 </body>
 </html>

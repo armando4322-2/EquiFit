@@ -10,7 +10,8 @@ from equifit import ui
 
 df, es_real = ui.datos_actuales()
 
-st.markdown("# Datos y preguntas de investigación")
+st.markdown("# Exploración de datos")
+st.markdown("Las preguntas descriptiva y correlacional, calculadas sobre el conjunto que use la herramienta.")
 ui.aviso_fuente(es_real, df)
 st.write("")
 
