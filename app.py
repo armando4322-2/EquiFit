@@ -35,5 +35,10 @@ herramienta = [
 ]
 
 nav = st.navigation({"Proyecto": proyecto, "Herramienta de auditoría": herramienta})
-ui.barra_lateral(herramienta=nav.title in {p.title for p in herramienta})
+if nav.title in {p.title for p in herramienta}:
+    ui.barra_lateral()
+else:
+    with st.sidebar:
+        st.caption("EquiFit · Proyecto Integrador I · TSU en Ciencia de Datos 3°B · Universidad Politécnica de Yucatán")
+        st.link_button("Ver código en GitHub", ui.REPO_URL, width="stretch")
 nav.run()
